@@ -6,7 +6,7 @@
 
 importScripts('./db.js');
 
-var VERSION = '1.2.0';
+var VERSION = '1.2.1';
 var SHELL_CACHE = 'hr-shell-' + VERSION;
 var SHELL = [
   './',
@@ -18,8 +18,12 @@ var SHELL = [
   './app.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon.svg',
+  './icons/favicon-32.png',
+  './icons/favicon-16.png',
+  './icons/favicon.ico',
   './fonts/Vazirmatn-Regular.woff2',
   './fonts/Vazirmatn-Bold.woff2',
   './sample/index.html',
