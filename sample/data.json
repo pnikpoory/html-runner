@@ -1,0 +1,5 @@
+{
+  "message": "فایل JSON با موفقیت از مسیر نسبی دریافت شد",
+  "version": "1.0.0",
+  "features": ["html", "css", "javascript", "svg", "fetch", "localStorage", "canvas"]
+}

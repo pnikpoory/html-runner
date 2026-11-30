@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HTML Runner — اجراگر HTML</title>
+  <meta name="description" content="فایل‌ها و پروژه‌های HTML را باز و اجرا کنید؛ آنلاین و آفلاین، روی آیفون و همهٔ دستگاه‌ها.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HTML Runner">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg)"/><path d="M18 17l-7 7 7 7M30 17l7 7-7 7M26 14l-4 20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1>HTML Runner</h1>
+          <p>اجراگر فایل‌ها و پروژه‌های HTML</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="netBadge" class="badge online" title="وضعیت اتصال">آنلاین</span>
+        <button id="btnInstall" class="btn ghost small" hidden>نصب اپ</button>
+        <button id="btnHelp" class="btn ghost small">راهنمای نصب</button>
+      </div>
+    </header>
+
+    <div id="iosBanner" class="ios-banner" hidden>
+      <div class="ios-banner-text">
+        <strong>نصب روی آیفون:</strong>
+        در Safari دکمهٔ <span class="share-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3l4 4m-4-4L8 7m4-4v12M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Share را بزنید، سپس <b>Add to Home Screen</b> و <b>Add</b>.
+      </div>
+      <button id="iosBannerClose" class="icon-btn" aria-label="بستن">✕</button>
+    </div>
+
+    <main>
+      <section class="card hero">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="افزودن فایل">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="44" height="44"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>فایل HTML را اینجا رها کنید</h2>
+          <p>یک فایل <code>html</code>، یک پوشهٔ کامل، یا یک فایل <code>zip</code> — باز می‌شود و فوراً اجرا می‌شود.</p>
+        </div>
+
+        <div class="actions">
+          <button id="btnFile" class="btn primary">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            فایل HTML
+          </button>
+          <button id="btnFolder" class="btn">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            پوشه / چند فایل
+          </button>
+          <button id="btnZip" class="btn">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            فایل ZIP
+          </button>
+          <button id="btnDemo" class="btn">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            نمونهٔ آزمایشی
+          </button>
+        </div>
+
+        <div class="url-row">
+          <input id="urlInput" type="url" dir="ltr" placeholder="https://example.com/page.html" inputmode="url">
+          <button id="btnRunUrl" class="btn primary">باز کردن از لینک</button>
+        </div>
+        <p class="hint">این اپ فقط اجرا می‌کند — بدون ویرایشگر. اگر سایت مقصد اجازهٔ دریافت ندهد (CORS)، فایل را دانلود کنید و با «فایل HTML» باز کنید.</p>
+      </section>
+
+      <section class="recent">
+        <div class="section-head">
+          <h2>پروژه‌های من</h2>
+          <span id="storageInfo" class="storage"></span>
+        </div>
+        <div id="projects" class="grid"></div>
+        <div id="empty" class="empty" hidden>
+          <p>هنوز پروژه‌ای باز نکرده‌اید.</p>
+          <p class="hint">«نمونهٔ آزمایشی» را بزنید تا مطمئن شوید همه‌چیز درست کار می‌کند.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>HTML Runner · نسخهٔ ۱٫۱٫۱</span>
+      <span class="dot">•</span>
+      <span>بدون سرور، بدون آپلود — فایل‌های شما فقط روی دستگاه خودتان می‌مانند.</span>
+    </footer>
+  </div>
+
+  <!-- ===== Runner overlay ===== -->
+  <div id="runner" class="runner" hidden>
+    <div class="runner-bar">
+      <button id="btnBack" class="icon-btn" aria-label="بازگشت" title="بازگشت">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="runner-title">
+        <strong id="runName"></strong>
+        <span id="runMeta" class="run-meta"></span>
+      </div>
+      <button id="btnConsole" class="btn ghost small" title="کنسول">
+        <svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 17l6-5-6-5M12 19h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        کنسول <b id="consoleCount" class="count" hidden>0</b>
+      </button>
+      <button id="btnReload" class="icon-btn" aria-label="بارگذاری مجدد" title="بارگذاری مجدد">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 12a8 8 0 11-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btnNewTab" class="icon-btn" aria-label="باز کردن در تب جدید" title="باز کردن در تب جدید">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btnFull" class="icon-btn" aria-label="تمام‌صفحه" title="تمام‌صفحه" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="runner-body">
+      <iframe id="frame" title="اجرای پروژه" allow="autoplay; fullscreen; clipboard-read; clipboard-write; camera; microphone; geolocation; accelerometer; gyroscope; magnetometer; midi; xr-spatial-tracking; gamepad; screen-wake-lock"></iframe>
+      <div id="consolePanel" class="console-panel" hidden>
+        <div class="console-head">
+          <span>کنسول</span>
+          <button id="btnClearConsole" class="btn ghost small">پاک کردن</button>
+        </div>
+        <div id="consoleLines" class="console-lines" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Install guide modal ===== -->
+  <div id="installModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <button id="installClose" class="icon-btn modal-close" aria-label="بستن">✕</button>
+      <h2 id="installTitle">نصب روی آیفون (و بقیهٔ دستگاه‌ها)</h2>
+      <ol class="steps">
+        <li>لینک اپ را در <b>Safari</b> باز کنید (نه Chrome یا مرورگر داخل اینستاگرام و تلگرام).</li>
+        <li>دکمهٔ <b>Share</b> را بزنید: <span class="share-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l4 4m-4-4L8 7m4-4v12M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+        <li>گزینهٔ <b>Add to Home Screen</b> را انتخاب کنید.</li>
+        <li>در پایان <b>Add</b> را بزنید. اپ مثل یک اپ واقعی روی صفحهٔ خانه نصب می‌شود.</li>
+      </ol>
+      <div class="note">
+        <strong>آفلاین:</strong> بعد از اولین بار باز کردن، اپ و همهٔ پروژه‌هایی که وارد کرده‌اید بدون اینترنت هم باز می‌شوند.
+      </div>
+      <div class="note">
+        <strong>اندروید و دسکتاپ:</strong> در Chrome معمولاً دکمهٔ «نصب اپ» در بالای همین صفحه ظاهر می‌شود.
+      </div>
+      <button id="installOk" class="btn primary wide">متوجه شدم</button>
+    </div>
+  </div>
+
+  <!-- ===== Toast / busy / drop overlay ===== -->
+  <div id="toast" class="toast" hidden></div>
+  <div id="busy" class="busy" hidden><div class="spinner"></div><p id="busyText">در حال پردازش…</p></div>
+  <div id="dropOverlay" class="drop-overlay" hidden><div class="drop-overlay-box">رها کنید تا باز شود</div></div>
+
+  <input id="fileInput" type="file" accept=".html,.htm,.xhtml,text/html" hidden>
+  <input id="folderInput" type="file" webkitdirectory multiple hidden>
+  <input id="multiInput" type="file" multiple hidden>
+  <input id="zipInput" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+
+  <script src="db.js"></script>
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

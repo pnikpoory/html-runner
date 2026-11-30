@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نمونهٔ آزمایشی — HTML Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="logo.svg" alt="لوگو" width="72" height="72">
+    <h1>سلام! 👋</h1>
+    <p>این یک پروژهٔ چندقسمتی است: HTML + CSS + JS + تصویر + JSON. اگر همه‌چیز را می‌بینید، یعنی اجراگر درست کار می‌کند.</p>
+
+    <section class="card">
+      <h2>۱) جاوااسکریپت و حافظه</h2>
+      <p>این شمارنده در <code>localStorage</code> ذخیره می‌شود و بعد از بستن و باز کردن باقی می‌ماند.</p>
+      <div class="counter">
+        <button id="minus">−</button>
+        <span id="count">0</span>
+        <button id="plus">+</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>۲) انیمیشن Canvas</h2>
+      <canvas id="canvas" width="320" height="140"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>۳) دریافت داده (fetch)</h2>
+      <p id="data">در حال دریافت data.json…</p>
+    </section>
+
+    <p class="ok" id="status">✅ CSS، JS، تصویر و fetch همگی از مسیرهای نسبی بارگذاری شدند.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
