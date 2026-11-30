@@ -6,7 +6,7 @@
 
 importScripts('./db.js');
 
-var VERSION = '1.1.1';
+var VERSION = '1.2.0';
 var SHELL_CACHE = 'hr-shell-' + VERSION;
 var SHELL = [
   './',
@@ -277,7 +277,14 @@ function errorPage(status, title, detail) {
 
 var BRIDGE_JS = '(function(){' +
   'if(window.__hrBridge)return;window.__hrBridge=true;' +
+  /* GPU: ask for the high-performance GPU for WebGL unless the app chose otherwise. */
+  'try{var gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,a){' +
+  'if((t==="webgl"||t==="webgl2"||t==="experimental-webgl")&&(!a||a.powerPreference===undefined)){' +
+  'a=Object.assign({},a,{powerPreference:"high-performance"});}' +
+  'return gc.call(this,t,a);};}catch(e){}' +
   'var MAX=2000;' +
+  /* Rate-limit console forwarding so per-frame logging cannot jank the render loop. */
+  'var _cn=0,_ct=0,_cd=0;' +
   'function replacer(){var seen=new WeakSet();return function(k,v){if(typeof v==="function")return "\\u0192 "+(v.name||"anonymous");if(v&&typeof v==="object"){if(seen.has(v))return "[Circular]";seen.add(v);}return v;};}' +
   'function fmt(v){try{' +
   'if(typeof v==="string")return v;' +
@@ -287,7 +294,9 @@ var BRIDGE_JS = '(function(){' +
   'if(typeof v==="object"&&v!==null){var s=JSON.stringify(v,replacer());return s===undefined?String(v):s;}' +
   'return String(v);' +
   '}catch(e){try{return String(v);}catch(e2){return "[unserializable]";}}}' +
-  'function send(level,args){try{var parts=[];for(var i=0;i<args.length;i++){var s=fmt(args[i]);if(s.length>MAX)s=s.slice(0,MAX)+"\\u2026";parts.push(s);}' +
+  'function send(level,args){try{var now=Date.now();if(now-_ct>=1000){_ct=now;_cn=0;}' +
+  'if(_cn>=80){_cd++;if(_cd===1){(window.top||window.parent).postMessage({__hr:1,kind:"console",level:"warn",text:"[HTML Runner] console output rate-limited to protect performance",time:now},"*");}return;}' +
+  '_cn++;var parts=[];for(var i=0;i<args.length;i++){var s=fmt(args[i]);if(s.length>MAX)s=s.slice(0,MAX)+"\\u2026";parts.push(s);}' +
   '(window.top||window.parent).postMessage({__hr:1,kind:"console",level:level,text:parts.join(" "),time:Date.now()},"*");}catch(e){}}' +
   '["log","info","warn","error","debug"].forEach(function(level){var orig=console[level]?console[level].bind(console):function(){};' +
   'console[level]=function(){send(level,arguments);orig.apply(null,arguments);};});' +

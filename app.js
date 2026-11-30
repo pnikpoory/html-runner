@@ -29,6 +29,22 @@
   var consoleTotal = 0;
   var toastTimer = null;
   var deferredPrompt = null;
+  var pendingReload = false;
+  var wakeLock = null;
+
+  /* Keep the screen awake while a project runs (games/graphics). */
+  function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    navigator.wakeLock.request('screen').then(function (lock) {
+      wakeLock = lock;
+    }).catch(function () { /* not allowed / low battery — fine */ });
+  }
+  function releaseWakeLock() {
+    if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && current) requestWakeLock();
+  });
 
   /* ================= helpers ================= */
 
@@ -52,7 +68,10 @@
           console.error(err);
           toast((err && err.message) ? err.message : 'خطای ناشناخته', 'error', 6500);
         })
-        .finally(hideBusy);
+        .finally(function () {
+          hideBusy();
+          if (pendingReload && !current) { pendingReload = false; window.location.reload(); }
+        });
     };
   }
 
@@ -160,9 +179,17 @@
       });
     }).catch(function (err) { console.warn('SW registration failed', err); });
 
+    // IMPORTANT: on the very first visit the page has no controller yet; when
+    // the new SW claims it, controllerchange fires. Reloading then would wipe
+    // an import that is already in progress ("must add the file twice" bug).
+    // Only reload when a controller EXISTED before (a real update takeover),
+    // and never interrupt a running project — defer until the runner closes.
+    var hadController = !!navigator.serviceWorker.controller;
     var refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController) { hadController = true; return; }
       if (refreshing) return;
+      if (current || !els.busy.hidden) { pendingReload = true; return; }
       refreshing = true;
       window.location.reload();
     });
@@ -500,15 +527,18 @@
     els.frame.src = runUrlFor(p, true);
     HRDB.patchMeta(p.id, { updatedAt: Date.now() }).catch(function () {});
     if (document.fullscreenEnabled) els.btnFull.hidden = false;
+    requestWakeLock();
   }
 
   function closeRunner() {
+    releaseWakeLock();
     els.runner.hidden = true;
     document.body.classList.remove('running');
     els.frame.src = 'about:blank';
     els.consolePanel.hidden = true;
     current = null;
     refreshProjects();
+    if (pendingReload) { pendingReload = false; window.location.reload(); }
   }
 
   function reloadFrame() {
